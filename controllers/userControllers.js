@@ -49,6 +49,19 @@ const Login = async (req, res) => {
     }
 }
 
+const Me = async (req, res) => {
+    try {
+        const id = req.user?.id || req.user?._id
+        const user = await userModel.findById(id).select('-password')
+        if (!user) return res.status(404).send({ message: "User not found" })
+        res.status(200).send(user)
+    } catch (err) {
+        console.log(err)
+        res.status(500).send({ message: "Server failed to load" })
+    }
+}
+
+
 // const Users = async (req, res) => {
 //     try {
 //         let data = await userModel.find()
@@ -60,4 +73,4 @@ const Login = async (req, res) => {
 //     }
 // }
 
-module.exports = { Login, Register }
+module.exports = { Login, Register, Me }
