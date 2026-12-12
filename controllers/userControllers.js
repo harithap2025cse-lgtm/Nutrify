@@ -26,7 +26,7 @@ const Login = async (req, res) => {
         if (user) {
             bcrypt.compare(userData.password, user.password, (err, success) => {
                 if (success) {
-                    jwt.sign({ id: user._id, role: user.role, email: user.email }, process.env.secret_Key, (err, token) => {
+                    jwt.sign({ id: user._id, name: user.name, age: user.age, email: user.email, height: user.height, weight: user.weight, role: user.role }, process.env.secret_Key, (err, token) => {
                         if (token) {
                             res.send({
                                 "message": "Login successful",
