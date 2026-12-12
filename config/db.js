@@ -7,7 +7,7 @@ const connectDb=async ()=>{
         console.log("Connected to Database")
     }
     catch(err){
-        console.log(err,"Failed to connect with Mongodb")
+        console.log(err)
     }
 }
 
